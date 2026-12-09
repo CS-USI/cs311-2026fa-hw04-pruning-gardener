@@ -4,7 +4,7 @@ CS 311: Data Structures & Algorithms, Fall 2026, University of Southern Indiana.
 
 ## Get started
 
-Open https://github.com/cwillpinto/cs311-hw04-pruning-gardener and select **Use this template > Create a new repository** under your own GitHub account. Clone your new repository and work there.
+Open https://github.com/CS-USI/cs311-2026fa-hw04-pruning-gardener and select **Use this template > Create a new repository** under your own GitHub account. Clone your new repository and work there.
 
 Complete `delete`, `count_nodes`, and `kth_smallest` in `prune_tree.py`. `TreeNode` and `insert` are provided; do not modify them.
 
@@ -21,7 +21,7 @@ Commit and push your work to your own repository.
 Create an empty repository under your own account first, then run:
 
 ```sh
-git clone https://github.com/cwillpinto/cs311-hw04-pruning-gardener.git
+git clone https://github.com/CS-USI/cs311-2026fa-hw04-pruning-gardener.git
 cd cs311-hw04-pruning-gardener
 git remote rename origin upstream
 git remote add origin <your-own-repository-url>
