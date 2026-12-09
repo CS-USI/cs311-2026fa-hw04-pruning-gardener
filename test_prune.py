@@ -1,37 +1,34 @@
-"""
-Homework 4: The Pruning Gardener -- verification suite.
-
-Run: python test_prune.py
-Prints the Success Token only if every check below passes.
-"""
+# Homework 4: The Pruning Gardener - verification suite.
+#
+# Run: python test_prune.py
+# Prints the Success Token only if every check below passes.
 
 import base64
 import hashlib
 import random
 import sys
-from typing import List, Optional
 
 from prune_tree import TreeNode, count_nodes, delete, insert, kth_smallest
 
 ASSIGNMENT_ID = "HW04"
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -42,20 +39,20 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def inorder(root: Optional[TreeNode]) -> List[int]:
+def inorder(root):
     if root is None:
         return []
     return inorder(root.left) + [root.key] + inorder(root.right)
 
 
-def is_bst(root: Optional[TreeNode], low=float("-inf"), high=float("inf")) -> bool:
+def is_bst(root, low=float("-inf"), high=float("inf")):
     if root is None:
         return True
     if not (low < root.key < high):
@@ -63,8 +60,8 @@ def is_bst(root: Optional[TreeNode], low=float("-inf"), high=float("inf")) -> bo
     return is_bst(root.left, low, root.key) and is_bst(root.right, root.key, high)
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     print("Replaying the Part A, Question 3 deletion (delete 25 from the Lab 8 tree)...\n")
     root = None

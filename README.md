@@ -6,13 +6,13 @@ CS 311: Data Structures & Algorithms, Fall 2026, University of Southern Indiana.
 
 Open https://github.com/CS-USI/cs311-2026fa-hw04-pruning-gardener and select **Use this template > Create a new repository** under your own GitHub account. Clone your new repository and work there.
 
-Complete `delete`, `count_nodes`, and `kth_smallest` in `prune_tree.py`. `TreeNode` and `insert` are provided; do not modify them.
+Complete `delete`, `count_nodes`, and `kth_smallest` in `prune_tree.py`. `TreeNode` and `insert` are provided; don't change them.
 
 ```sh
 python test_prune.py
 ```
 
-The starter intentionally raises `NotImplementedError` until you implement the functions. The harness checks the assignment deletion trace, node counts, kth-smallest queries on a fixed tree, empty and out-of-range queries, and 30 randomized deletion sequences. Once all checks pass, enter your USI username to generate your Success Token.
+The starter intentionally raises `NotImplementedError` until you implement the functions. The tests check the assignment deletion trace, node counts, kth-smallest queries on a fixed tree, empty and out-of-range queries, and 30 randomized deletion sequences. Once all checks pass, enter your USI username to generate your Success Token.
 
 Commit and push your work to your own repository.
 
@@ -22,7 +22,7 @@ Create an empty repository under your own account first, then run:
 
 ```sh
 git clone https://github.com/CS-USI/cs311-2026fa-hw04-pruning-gardener.git
-cd cs311-hw04-pruning-gardener
+cd cs311-2026fa-hw04-pruning-gardener
 git remote rename origin upstream
 git remote add origin <your-own-repository-url>
 git remote -v
